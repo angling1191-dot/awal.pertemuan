@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awal Aku Mengenalmu di Live TikTok • Mengagumimu Dalam Diam</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts for Luxury & Aesthetic Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        velvet: {
+                            950: '#0a0206',
+                            900: '#14040b',
+                            800: '#260818',
+                            700: '#3d0d27',
+                            600: '#5c123b',
+                        },
+                        rosegold: {
+                            light: '#fde8ea',
+                            DEFAULT: '#eab8bc',
+                            dark: '#c78f94',
+                        },
+                        gold: {
+                            light: '#fdf3d0',
+                            DEFAULT: '#d8b438',
+                            dark: '#a88716',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        cursive: ['Great Vibes', 'cursive'],
+                        classic: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0206;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5c123b;
+            border-radius: 10px;
+        }
+
+        /* Glassmorphism containers */
+        .glass-card {
+            background: rgba(38, 8, 24, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(234, 184, 188, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .glass-card-gold {
+            background: rgba(20, 4, 11, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(216, 180, 56, 0.35);
+            box-shadow: 0 10px 35px rgba(216, 180, 56, 0.2);
+        }
+
+        /* Shimmer text effect */
+        .shimmer-text {
+            background: linear-gradient(90deg, #eab8bc 0%, #ffffff 50%, #d8b438 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmerText 5s linear infinite;
+        }
+        @keyframes shimmerText {
+            to { background-position: 200% center; }
+        }
+
+        /* Luxury ambient glow */
+        @keyframes luxuryGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(234, 184, 188, 0.25); }
+            50% { box-shadow: 0 0 38px rgba(234, 184, 188, 0.55), 0 0 45px rgba(216, 180, 56, 0.35); }
+        }
+        .glow-effect {
+            animation: luxuryGlow 4s infinite ease-in-out;
+        }
+
+        /* Small Red Heart Click Particle Effect */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatAndFade 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            color: #ff2a5f;
+            filter: drop-shadow(0 0 6px rgba(255, 42, 95, 0.9));
+        }
+        @keyframes floatAndFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+            }
+            50% {
+                opacity: 0.9;
+                transform: translate(-50%, -70px) scale(1.1) rotate(var(--rot));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -130px) scale(1.5) rotate(var(--rot));
+            }
+        }
+
+        /* Mystery Box Pulse */
+        @keyframes boxPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(216, 180, 56, 0.4)); }
+            50% { transform: scale(1.04); filter: drop-shadow(0 0 22px rgba(234, 184, 188, 0.8)); }
+        }
+        .animate-box-pulse {
+            animation: boxPulse 2.5s infinite ease-in-out;
+        }
+
+        /* Background Particle Canvas */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Vinyl Slow Spin */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 12s linear infinite;
+        }
+
+        /* TikTok Live Badge Pulse */
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.08); }
+        }
+        .animate-live-badge {
+            animation: livePulse 1.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-velvet-950 text-slate-100 font-sans h-full overflow-hidden select-none relative">
+
+    <!-- Ambient Background Particles Canvas -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Top Control Bar (Audio & Custom Music Upload) -->
+    <header class="fixed top-4 left-4 right-4 z-50 flex items-center justify-between pointer-events-none">
+        <!-- Audio Player Widget -->
+        <div class="pointer-events-auto flex items-center gap-3 glass-card px-4 py-2 rounded-full border border-rosegold/30 shadow-2xl">
+            <button id="musicToggleBtn" onclick="toggleAudio()" class="w-10 h-10 rounded-full bg-rosegold/20 hover:bg-rosegold/40 flex items-center justify-center text-rosegold transition-all duration-300">
+                <i id="musicIcon" class="fa-solid fa-music text-sm"></i>
+            </button>
+            <div class="hidden sm:block text-xs font-classic">
+                <p id="musicTitle" class="text-rosegold font-semibold tracking-wider max-w-[150px] truncate">Melodi TikTok Live</p>
+                <p class="text-slate-400 text-[10px]">Awal Aku Mengenalmu</p>
+            </div>
+            
+            <!-- Music Upload from Device Gallery/Storage -->
+            <input type="file" id="customAudioInput" accept="audio/*" class="hidden" onchange="handleCustomAudio(event)">
+            <button onclick="document.getElementById('customAudioInput').click()" title="Ganti Musik dari HP/Laptop" class="text-slate-300 hover:text-rosegold text-xs px-3 py-1.5 rounded-full border border-rosegold/30 bg-velvet-800/60 flex items-center gap-1.5 transition-all hover:scale-105">
+                <i class="fa-solid fa-file-audio text-rosegold"></i>
+                <span class="hidden md:inline font-classic">Ganti Musik</span>
+            </button>
+        </div>
+
+        <!-- Live TikTok Romantic Aesthetic Badge -->
+        <div class="pointer-events-auto hidden sm:flex items-center gap-2 glass-card-gold px-4 py-2 rounded-full border border-gold/40 shadow-lg">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+            <span class="text-xs font-serif text-gold tracking-widest uppercase">TikTok Live Moments</span>
+        </div>
+    </header>
+
+    <!-- Hidden Audio Element -->
+    <audio id="bgAudio" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Hidden Global Photo Input (For Page Dynamic Photos) -->
+    <input type="file" id="photoUploaderInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+    <!-- MAIN SLIDER CONTAINER FOR 10 PAGES -->
+    <main id="sliderContainer" class="relative w-full h-full overflow-hidden z-10">
+
+        <!-- ================= HALAMAN 1: Pertemuan Pertama di Live TikTok ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-100 scale-100 z-20">
+            <div class="glass-card max-w-4xl w-full rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-8 glow-effect">
+                
+                <!-- Dynamic Photo Frame Slot 1 -->
+                <div class="relative group w-full md:w-1/2 aspect-[3/4] max-h-[380px] rounded-2xl overflow-hidden shadow-2xl border-2 border-rosegold/40">
+                    <img id="photoSlot-1" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=800" alt="Foto Live TikTok" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/80 via-transparent to-transparent"></div>
+                    
+                    <!-- TikTok Live Overlay Badge -->
+                    <div class="absolute top-4 left-4 bg-black/75 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full flex items-center gap-2 text-xs animate-live-badge">
+                        <i class="fa-brands fa-tiktok text-cyan-400"></i>
+                        <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                        <span class="text-slate-100 font-sans tracking-wide">LIVE TikTok</span>
+                    </div>
+
+                    <!-- Change Photo Button from Gallery -->
+                    <button onclick="triggerPhotoUpload(1)" class="absolute bottom-4 right-4 bg-black/80 hover:bg-rosegold hover:text-velvet-950 text-rosegold text-xs px-3.5 py-2 rounded-full border border-rosegold/50 transition-all flex items-center gap-1.5 shadow-lg">
+                        <i class="fa-solid fa-camera"></i> Ganti Foto Galeri
+                    </button>
+                </div>
+
+                <!-- Text & Mystery Box 1 -->
+                <div class="w-full md:w-1/2 flex flex-col justify-center space-y-4 text-center md:text-left">
+                    <span class="text-rosegold text-xs font-classic tracking-widest uppercase">Takdir Di Layar TikTok</span>
+                    <h1 class="font-serif text-3xl md:text-4xl text-white font-bold leading-tight shimmer-text">
+                        Awal Mula Ketidaksengajaan
+                    </h1>
+                    <p class="font-classic text-base md:text-lg text-slate-300 leading-relaxed italic">
+                        "Malam itu jemariku hanya sekadar menggeser layar TikTok tanpa arah, sampai siaran Live-mu mendadak muncul dan menghentikan waktuku sejenak."
+                    </p>
+
+                    <!-- Mystery Box #1 -->
+                    <div class="pt-2">
+                        <div id="mysteryBox-1" onclick="openMysteryBox(1)" class="cursor-pointer glass-card-gold p-4 rounded-2xl border border-gold/50 flex items-center gap-4 transition-all hover:scale-105 animate-box-pulse">
+                            <div class="w-11 h-11 rounded-xl bg-gold/20 flex items-center justify-center text-gold text-xl border border-gold/40 shrink-0">
+                                <i class="fa-solid fa-gift"></i>
+                            </div>
+                            <div class="text-left">
+                                <h4 class="font-serif text-gold text-sm font-bold">Kotak Rahasia Pertama</h4>
+                                <p class="text-xs text-slate-300 font-classic">Sentuh untuk membuka kenangan awal...</p>
+                            </div>
+                        </div>
+                        <div id="secretContent-1" class="hidden p-4 mt-2 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold font-classic text-sm">
+                            <i class="fa-solid fa-quote-left mr-1 opacity-60"></i>
+                            Senyuman dan caramu menyapa penonton di Live itu adalah hal paling indah yang kutemui malam itu.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 2: Pesona Senyuman & Suaramu ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6">
+                <span class="text-gold text-xs font-classic tracking-widest uppercase">Pesonamu Di Layar</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                    Suara dan Senyuman yang Memikat
+                </h2>
+                <p class="font-classic text-lg text-slate-300 leading-relaxed italic max-w-xl mx-auto">
+                    "Ada kehangatan alami saat kau berbicara di Live. Nada suaramu yang lembut dan tawamu yang ceria seketika membuatku betah bertahan menyaksikanmu."
+                </p>
+
+                <!-- Mystery Box #2 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-2" onclick="openMysteryBox(2)" class="cursor-pointer glass-card-gold p-5 rounded-2xl border border-gold/50 flex items-center justify-center gap-4 hover:scale-105 transition-all animate-box-pulse">
+                        <i class="fa-solid fa-compact-disc text-3xl text-gold animate-spin-slow"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold font-bold">Kotak Melodi Rahasia</h4>
+                            <p class="text-xs text-slate-300 font-classic">Ketuk untuk memicu hujan kelopak mawar!</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-2" class="hidden p-4 mt-3 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold text-sm font-classic">
+                        <i class="fa-solid fa-seedling mr-1"></i> Sejak detik itu, namamu tersimpan rapi dalam memori terindahku.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 3: Menatap dalam Diam (Penonton Setia) ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-4xl w-full rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-8">
+                
+                <!-- Text Content -->
+                <div class="w-full md:w-1/2 space-y-4 text-center md:text-left">
+                    <span class="text-rosegold text-xs font-classic tracking-widest uppercase">Penonton Setia</span>
+                    <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                        Menjadi Penonton Setiamu
+                    </h2>
+                    <p class="font-classic text-base md:text-lg text-slate-300 leading-relaxed italic">
+                        "Setiap kali notifikasi Live TikTok-mu muncul, aku selalu menyempatkan diri untuk hadir. Hanya duduk dalam diam, menikmati setiap cerita yang kau bagikan."
+                    </p>
+
+                    <!-- Mystery Box #3 -->
+                    <div id="mysteryBox-3" onclick="openMysteryBox(3)" class="cursor-pointer glass-card-gold p-4 rounded-2xl border border-gold/50 flex items-center gap-3 transition-all hover:scale-105 animate-box-pulse">
+                        <i class="fa-solid fa-eye text-2xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold text-sm font-bold">Pesan Di Balik Layar</h4>
+                            <p class="text-xs text-slate-300 font-classic">Sentuh untuk membaca rahasianya...</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-3" class="hidden p-4 mt-2 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold font-classic text-sm">
+                        <i class="fa-solid fa-heart text-red-500 mr-1"></i> Walau namaku hanya satu dari sekian banyak penonton, mengagumimu sudah cukup membahagiakanku.
+                    </div>
+                </div>
+
+                <!-- Dynamic Photo Frame Slot 2 -->
+                <div class="relative group w-full md:w-1/2 aspect-[3/4] max-h-[360px] rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/40">
+                    <img id="photoSlot-2" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Foto Momen Anggun" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/80 via-transparent to-transparent"></div>
+                    
+                    <button onclick="triggerPhotoUpload(2)" class="absolute bottom-4 right-4 bg-black/80 hover:bg-gold hover:text-velvet-950 text-gold text-xs px-3.5 py-2 rounded-full border border-gold/50 transition-all flex items-center gap-1.5 shadow-lg">
+                        <i class="fa-solid fa-camera"></i> Ganti Foto Galeri
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 4: Keanggunan yang Memikat ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6">
+                <span class="text-gold text-xs font-classic tracking-widest uppercase">Keindahan Alami</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                    Keanggunan Dalam Kesederhanaan
+                </h2>
+                <p class="font-classic text-lg text-slate-300 leading-relaxed italic max-w-xl mx-auto">
+                    "Gaya bicaramu yang ramah, caramu tertawa malu-malu saat membaca komentar, hingga gestur sederhana yang kau tunjukkan memancarkan aura yang begitu santun."
+                </p>
+
+                <!-- Mystery Box #4 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-4" onclick="openMysteryBox(4)" class="cursor-pointer glass-card-gold p-5 rounded-2xl border border-gold/50 flex items-center justify-center gap-4 hover:scale-105 transition-all animate-box-pulse">
+                        <i class="fa-solid fa-gem text-3xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold font-bold">Kotak Kilau Permata</h4>
+                            <p class="text-xs text-slate-300 font-classic">Buka untuk menerbangkan kilauan bintang!</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-4" class="hidden p-4 mt-3 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold text-sm font-classic">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Kesederhanaan dan ketulusanmu adalah keindahan paling mewah yang pernah kulihat.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 5: Desiran Rasa Kagum ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6">
+                <span class="text-rosegold text-xs font-classic tracking-widest uppercase">Perasaan Yang Tumbuh</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                    Dari Suka Menjadi Kekaguman
+                </h2>
+                <p class="font-classic text-lg text-slate-300 leading-relaxed italic max-w-xl mx-auto">
+                    "Perasaan ini tumbuh secara perlahan dan pasti. Dari yang awalnya hanya penasaran menonton siaranmu, kini berubah menjadi rasa kagum yang amat mendalam."
+                </p>
+
+                <!-- Mystery Box #5 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-5" onclick="openMysteryBox(5)" class="cursor-pointer glass-card-gold p-5 rounded-2xl border border-gold/50 flex items-center justify-center gap-4 hover:scale-105 transition-all animate-box-pulse">
+                        <i class="fa-solid fa-envelope-open-text text-3xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold font-bold">Surat Bersegel Lilin</h4>
+                            <p class="text-xs text-slate-300 font-classic">Sentuh amplop rahasia ini...</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-5" class="hidden p-4 mt-3 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold text-sm font-classic">
+                        <i class="fa-solid fa-heart mr-1 text-red-500"></i> "Tanpa perlu berada di sorotan utama, cukuplah aku menjadi pengagum rahasiamu yang tulus."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 6: Momen-Momen Indah yang Terekam ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-4xl w-full rounded-3xl p-6 md:p-10 flex flex-col md:flex-row-reverse items-center gap-8">
+                
+                <!-- Text Content -->
+                <div class="w-full md:w-1/2 space-y-4 text-center md:text-left">
+                    <span class="text-gold text-xs font-classic tracking-widest uppercase">Tersimpan Abadi</span>
+                    <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                        Potret Pesona Dalam Ingatan
+                    </h2>
+                    <p class="font-classic text-base md:text-lg text-slate-300 leading-relaxed italic">
+                        "Setiap gestur manis dan senyuman yang terukir saat kau mengobrol di Live seolah terabadikan indah dalam ingatan dan sudut hatiku."
+                    </p>
+
+                    <!-- Mystery Box #6 -->
+                    <div id="mysteryBox-6" onclick="openMysteryBox(6)" class="cursor-pointer glass-card-gold p-4 rounded-2xl border border-gold/50 flex items-center gap-3 transition-all hover:scale-105 animate-box-pulse">
+                        <i class="fa-solid fa-camera-retro text-2xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold text-sm font-bold">Kotak Bingkai Galeri</h4>
+                            <p class="text-xs text-slate-300 font-classic">Buka untuk menyalakan kembang api cinta!</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-6" class="hidden p-4 mt-2 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold font-classic text-sm">
+                        <i class="fa-solid fa-sparkles mr-1"></i> Kehadiranmu di layar memberikan warna paling indah di setiap hariku.
+                    </div>
+                </div>
+
+                <!-- Dynamic Photo Frame Slot 3 -->
+                <div class="relative group w-full md:w-1/2 aspect-[3/4] max-h-[360px] rounded-2xl overflow-hidden shadow-2xl border-2 border-rosegold/40">
+                    <img id="photoSlot-3" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800" alt="Foto Kenangan Manis" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-velvet-950/80 via-transparent to-transparent"></div>
+                    
+                    <button onclick="triggerPhotoUpload(3)" class="absolute bottom-4 right-4 bg-black/80 hover:bg-rosegold hover:text-velvet-950 text-rosegold text-xs px-3.5 py-2 rounded-full border border-rosegold/50 transition-all flex items-center gap-1.5 shadow-lg">
+                        <i class="fa-solid fa-camera"></i> Ganti Foto Galeri
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 7: Ungkapan Puisi Rasa Kagum ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6">
+                <span class="text-rosegold text-xs font-classic tracking-widest uppercase">Untaian Kata Sederhana</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                    Untaian Kata Untuk Sosokmu
+                </h2>
+                <p class="font-classic text-lg md:text-xl text-slate-200 leading-relaxed italic max-w-xl mx-auto">
+                    "Di antara jutaan akun yang berseliweran,<br>
+                    Live-mu adalah tempat di mana waktuku berhenti.<br>
+                    Tanpa perlu bersuara atau meminta sapaan,<br>
+                    melihatmu tersenyum sudah cukup menenangkan hati."
+                </p>
+
+                <!-- Mystery Box #7 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-7" onclick="openMysteryBox(7)" class="cursor-pointer glass-card-gold p-5 rounded-2xl border border-gold/50 flex items-center justify-center gap-4 hover:scale-105 transition-all animate-box-pulse">
+                        <i class="fa-solid fa-feather-pointed text-3xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold font-bold">Pena Kejujuran Hati</h4>
+                            <p class="text-xs text-slate-300 font-classic">Sentuh untuk membuka puisi rahasia...</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-7" class="hidden p-4 mt-3 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold text-sm font-classic">
+                        "Mengenal sosokmu, meski lewat siaran layar, adalah karunia manis yang selalu kubanggakan."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 8: Penerang di Kala Lelah ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6">
+                <span class="text-gold text-xs font-classic tracking-widest uppercase">Penghias Sepi</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                    Penerang Saat Penat Menyapa
+                </h2>
+                <p class="font-classic text-lg text-slate-300 leading-relaxed italic max-w-xl mx-auto">
+                    "Di saat hariku terasa penat dan melelahkan, membuka siaran Live-mu dan mendengarkan celoteh hangatmu perlahan mengembalikan senyum di wajahku."
+                </p>
+
+                <!-- Mystery Box #8 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-8" onclick="openMysteryBox(8)" class="cursor-pointer glass-card-gold p-5 rounded-2xl border border-gold/50 flex items-center justify-center gap-4 hover:scale-105 transition-all animate-box-pulse">
+                        <i class="fa-solid fa-fire-flame-curved text-3xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold font-bold">Lampion Hangat Harapan</h4>
+                            <p class="text-xs text-slate-300 font-classic">Buka untuk menerbangkan lampion malam!</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-8" class="hidden p-4 mt-3 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold text-sm font-classic">
+                        <i class="fa-solid fa-sun mr-1"></i> Kehadiranmu bagaikan sinar mentari hangat yang menghalau dinginnya hariku.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 9: Doa Tulus Dalam Diam ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6">
+                <span class="text-rosegold text-xs font-classic tracking-widest uppercase">Harapan Yang Hebat</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-white font-semibold">
+                    Doa Tulus Untuk Bahagiamu
+                </h2>
+                <p class="font-classic text-lg text-slate-300 leading-relaxed italic max-w-xl mx-auto">
+                    "Di balik layar ini, ada doa hening yang selalu kupintakan: Semoga setiap langkahmu selalu dipermudah, hatimu selalu dilapangkan, dan senyummu tak pernah pudar."
+                </p>
+
+                <!-- Mystery Box #9 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-9" onclick="openMysteryBox(9)" class="cursor-pointer glass-card-gold p-5 rounded-2xl border border-gold/50 flex items-center justify-center gap-4 hover:scale-105 transition-all animate-box-pulse">
+                        <i class="fa-solid fa-hand-holding-heart text-3xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold font-bold">Kotak Ketulusan Hati</h4>
+                            <p class="text-xs text-slate-300 font-classic">Ketuk untuk memohon bintang harapan...</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-9" class="hidden p-4 mt-3 rounded-2xl bg-velvet-800/90 border border-rosegold/30 text-rosegold text-sm font-classic">
+                        <i class="fa-solid fa-cloud-moon mr-1"></i> Semoga semesta senantiasa mendekapmu dengan segala kebaikan dan kebahagiaan.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 10: Grand Finale (Puncak Kekaguman) ================= -->
+        <section class="slide-page absolute inset-0 w-full h-full flex items-center justify-center p-4 transition-all duration-700 opacity-0 pointer-events-none translate-x-full">
+            <div class="glass-card-gold max-w-3xl w-full rounded-3xl p-6 md:p-10 text-center space-y-6 glow-effect">
+                
+                <div class="w-16 h-16 md:w-20 md:h-20 mx-auto rounded-full bg-rosegold/20 border-2 border-gold/60 flex items-center justify-center text-gold text-2xl md:text-3xl animate-bounce shadow-xl">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+
+                <h2 class="font-serif text-3xl md:text-5xl text-white font-bold shimmer-text">
+                    Terima Kasih Telah Hadir
+                </h2>
+
+                <p class="font-classic text-lg md:text-xl text-rosegold max-w-xl mx-auto leading-relaxed italic">
+                    "Dari awal ketidaksengajaan menemukan Live TikTok-mu, hingga kini menjadi sosok yang paling kukagumi. Kamu akan selalu punya tempat istimewa."
+                </p>
+
+                <!-- Ultimate Mystery Box #10 -->
+                <div class="pt-2 max-w-md mx-auto">
+                    <div id="mysteryBox-10" onclick="openMysteryBox(10)" class="cursor-pointer bg-gradient-to-r from-red-950/90 via-velvet-700 to-amber-950/90 p-5 md:p-6 rounded-2xl border-2 border-gold flex items-center justify-center gap-4 hover:scale-105 transition-all shadow-2xl animate-box-pulse">
+                        <i class="fa-solid fa-gift text-3xl md:text-4xl text-gold"></i>
+                        <div class="text-left">
+                            <h4 class="font-serif text-gold text-base md:text-lg font-bold">Kotak Mahkota Utama</h4>
+                            <p class="text-xs text-slate-200 font-classic">Buka untuk selebrasi kembang api cinta!</p>
+                        </div>
+                    </div>
+                    <div id="secretContent-10" class="hidden p-5 mt-4 rounded-2xl bg-velvet-950/95 border border-gold text-gold text-sm md:text-base font-classic leading-relaxed">
+                        <p class="font-bold mb-1 text-rosegold">✨ Ungkapan Paling Tulus ✨</p>
+                        "Terima kasih sudah menjadi sosok yang begitu luar biasa dan selalu menebarkan energi positif. Tetaplah menjadi dirimu yang mengagumkan!"
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="triggerHeartFireworks()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-red-600 via-pink-600 to-rosegold text-white font-classic tracking-widest text-sm shadow-2xl hover:scale-105 active:scale-95 transition-all border border-white/20">
+                        <i class="fa-solid fa-heart-circle-bolt mr-2 text-white"></i> Rayakan Kembang Api Hati!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Elegantly Styled Pagination Bar & Navigation Controls (10 Clean Indicators, No Page/Chapter Labels) -->
+    <footer class="fixed bottom-6 inset-x-0 z-40 flex items-center justify-between px-6 md:px-12 pointer-events-none">
+        <!-- Previous Button -->
+        <button id="prevBtn" onclick="changeSlide(-1)" class="pointer-events-auto w-12 h-12 rounded-full glass-card hover:border-rosegold/60 text-rosegold flex items-center justify-center transition-all duration-300 opacity-30 cursor-not-allowed shadow-xl">
+            <i class="fa-solid fa-chevron-left text-lg"></i>
+        </button>
+
+        <!-- Aesthetic Progress Dots (10 Pure Dots without page numbers/text) -->
+        <div id="dotsContainer" class="pointer-events-auto flex items-center gap-2 glass-card px-4 py-2.5 rounded-full border border-rosegold/20 shadow-2xl">
+            <!-- Dynamically populated via JS -->
+        </div>
+
+        <!-- Next Button -->
+        <button id="nextBtn" onclick="changeSlide(1)" class="pointer-events-auto w-12 h-12 rounded-full glass-card hover:border-rosegold/60 text-rosegold flex items-center justify-center transition-all duration-300 shadow-xl">
+            <i class="fa-solid fa-chevron-right text-lg"></i>
+        </button>
+    </footer>
+
+    <script>
+        // Global State Variables
+        let currentSlide = 0;
+        const totalSlides = 10; // Exactly 10 Pages
+        let audioPlaying = false;
+        let activePhotoSlotTarget = 1;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initPaginationDots();
+            loadSavedPhotos();
+            initBackgroundCanvas();
+            initClickHeartEffect();
+            updateSliderUI();
+        });
+
+        // Initialize 10 Minimalistic Luxury Dots (No Numbers/Chapters)
+        function initPaginationDots() {
+            const container = document.getElementById('dotsContainer');
+            container.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-rosegold w-6 shadow-md shadow-rosegold/50' : 'bg-slate-600 hover:bg-rosegold/50'}`;
+                dot.onclick = () => goToSlide(i);
+                container.appendChild(dot);
+            }
+        }
+
+        // Update Slider UI Transitions
+        function updateSliderUI() {
+            const slides = document.querySelectorAll('.slide-page');
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-full', '-translate-x-full');
+                    slide.classList.add('opacity-100', 'scale-100', 'z-20');
+                } else {
+                    slide.classList.remove('opacity-100', 'scale-100', 'z-20');
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                    if (index < currentSlide) {
+                        slide.classList.add('-translate-x-full');
+                    } else {
+                        slide.classList.add('translate-x-full');
+                    }
+                }
+            });
+
+            // Update Dots
+            const dots = document.getElementById('dotsContainer').children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i === currentSlide) {
+                    dots[i].className = 'w-6 h-2 rounded-full bg-rosegold transition-all duration-300 shadow-md shadow-rosegold/50';
+                } else {
+                    dots[i].className = 'w-2 h-2 rounded-full bg-slate-600 hover:bg-rosegold/50 transition-all duration-300';
+                }
+            }
+
+            // Nav Buttons State
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (currentSlide === 0) {
+                prevBtn.classList.add('opacity-30', 'cursor-not-allowed');
+            } else {
+                prevBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+            }
+
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.classList.add('opacity-30', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+            }
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlide + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                goToSlide(newIndex);
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSliderUI();
+        }
+
+        // Keyboard Left / Right Navigation
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // Mystery Box Interactivity & Unlocking Secrets
+        function openMysteryBox(boxNum) {
+            const secret = document.getElementById(`secretContent-${boxNum}`);
+            const box = document.getElementById(`mysteryBox-${boxNum}`);
+            
+            if (secret && secret.classList.contains('hidden')) {
+                secret.classList.remove('hidden');
+                if (box) {
+                    box.classList.remove('animate-box-pulse');
+                    box.style.borderColor = '#eab8bc';
+                }
+
+                // Trigger special visual effect based on page
+                if (boxNum === 2) triggerPetalBurst();
+                else if (boxNum === 6 || boxNum === 10) triggerHeartFireworks();
+                else if (boxNum === 8) spawnWishLantern();
+                else triggerHeartFireworks();
+            }
+        }
+
+        // Gallery Photo Upload & Management
+        function triggerPhotoUpload(slotIndex) {
+            activePhotoSlotTarget = slotIndex;
+            document.getElementById('photoUploaderInput').click();
+        }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const base64Img = event.target.result;
+                const slotElem = document.getElementById(`photoSlot-${activePhotoSlotTarget}`);
+                if (slotElem) {
+                    slotElem.src = base64Img;
+                }
+                try {
+                    localStorage.setItem(`luxury_photo_slot_${activePhotoSlotTarget}`, base64Img);
+                } catch(err) {
+                    console.warn('Storage limit reached');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadSavedPhotos() {
+            [1, 2, 3].forEach(slot => {
+                try {
+                    const saved = localStorage.getItem(`luxury_photo_slot_${slot}`);
+                    if (saved) {
+                        const elem = document.getElementById(`photoSlot-${slot}`);
+                        if (elem) elem.src = saved;
+                    }
+                } catch(e) {}
+            });
+        }
+
+        // Custom Music Audio Upload & Toggle
+        function toggleAudio() {
+            const audio = document.getElementById('bgAudio');
+            const icon = document.getElementById('musicIcon');
+            if (audioPlaying) {
+                audio.pause();
+                icon.className = 'fa-solid fa-music text-sm';
+                audioPlaying = false;
+            } else {
+                audio.play().catch(() => {});
+                icon.className = 'fa-solid fa-compact-disc animate-spin-slow text-sm';
+                audioPlaying = true;
+            }
+        }
+
+        function handleCustomAudio(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const audio = document.getElementById('bgAudio');
+                audio.src = URL.createObjectURL(file);
+                audio.play();
+                audioPlaying = true;
+                
+                const musicTitleElem = document.getElementById('musicTitle');
+                if (musicTitleElem) {
+                    musicTitleElem.textContent = file.name.substring(0, 16) + '...';
+                }
+                
+                const icon = document.getElementById('musicIcon');
+                if (icon) icon.className = 'fa-solid fa-compact-disc animate-spin-slow text-sm';
+            }
+        }
+
+        // Small Red Love Hearts Click Effect
+        function initClickHeartEffect() {
+            window.addEventListener('click', (e) => {
+                for (let i = 0; i < 3; i++) {
+                    createMiniHeart(e.clientX, e.clientY);
+                }
+            });
+        }
+
+        function createMiniHeart(x, y) {
+            const heart = document.createElement('i');
+            heart.className = 'fa-solid fa-heart click-heart';
+            
+            const randomX = (Math.random() - 0.5) * 40;
+            const randomRot = (Math.random() - 0.5) * 60;
+            const randomSize = Math.floor(Math.random() * 12) + 10; // Small red heart size
+
+            heart.style.left = `${x + randomX}px`;
+            heart.style.top = `${y}px`;
+            heart.style.fontSize = `${randomSize}px`;
+            heart.style.setProperty('--rot', `${randomRot}deg`);
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1100);
+        }
+
+        // Visual Special Effects
+        function spawnWishLantern() {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const lantern = document.createElement('div');
+                    lantern.className = 'fixed z-50 pointer-events-none text-gold text-3xl';
+                    lantern.style.left = `${Math.random() * 80 + 10}%`;
+                    lantern.style.bottom = '-50px';
+                    lantern.style.transition = 'all 6s linear';
+                    lantern.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
+
+                    document.body.appendChild(lantern);
+
+                    setTimeout(() => {
+                        lantern.style.transform = `translateY(-115vh) scale(1.4)`;
+                        lantern.style.opacity = '0';
+                    }, 100);
+
+                    setTimeout(() => lantern.remove(), 6500);
+                }, i * 300);
+            }
+        }
+
+        function triggerPetalBurst() {
+            for (let i = 0; i < 18; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'fixed z-50 pointer-events-none text-rosegold text-xl';
+                    petal.style.left = `${Math.random() * 100}%`;
+                    petal.style.top = `-20px`;
+                    petal.style.transition = `all ${3 + Math.random() * 3}s linear`;
+                    petal.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+
+                    document.body.appendChild(petal);
+
+                    setTimeout(() => {
+                        petal.style.transform = `translate(${ (Math.random() - 0.5) * 200 }px, 105vh) rotate(${ Math.random() * 360 }deg)`;
+                        petal.style.opacity = '0';
+                    }, 50);
+
+                    setTimeout(() => petal.remove(), 6000);
+                }, i * 100);
+            }
+        }
+
+        function triggerHeartFireworks() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    createMiniHeart(
+                        window.innerWidth * 0.2 + Math.random() * (window.innerWidth * 0.6),
+                        window.innerHeight * 0.25 + Math.random() * (window.innerHeight * 0.5)
+                    );
+                }, i * 60);
+            }
+        }
+
+        // Ambient Background Canvas Particles
+        function initBackgroundCanvas() {
+            const canvas = document.getElementById('bgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = [];
+            const count = 35;
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.5 + 1,
+                    color: Math.random() > 0.5 ? 'rgba(234, 184, 188, ' : 'rgba(216, 180, 56, ',
+                    alpha: Math.random() * 0.5 + 0.2,
+                    speedY: Math.random() * 0.4 + 0.15,
+                    speedX: (Math.random() - 0.5) * 0.3
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
